@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Quiz App - Sachkundeprüfung Waffenrecht</title>
-    <link rel="stylesheet" href="style.css?v=4.0.1">
+    <title>Sachkundeprüfung Waffenrecht</title>
+    <link rel="stylesheet" href="style.css?v=4.0.2">
     <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
@@ -64,22 +64,22 @@
         <div id="quiz-screen" style="display: none;">
             <h1>Fragenkatalog für die Sachkundeprüfung (gemäß § 7 WaffG) -- Stand: 16.12.2024</h1>
             <div id="progress">
-                <div id="timer" class="timer">Time: 120:00</div>
-                Question <span id="current">1</span> of <span id="total">72</span>
+                <div id="timer" class="timer">Zeit: 120:00</div>
+                Frage <span id="current">1</span> von <span id="total">72</span>
             </div>
             <div id="quiz"></div>
             <div id="navigation">
-                <button id="prev" onclick="previousQuestion()">← <u>P</u>revious</button>
-                <button id="postpone" onclick="postponeQuestion()">P<u>o</u>stpone →</button>
-                <button id="next" onclick="nextQuestion()">N<u>e</u>xt →</button>
-                <button id="submit" onclick="submitQuiz()" style="display:none;"><u>S</u>ubmit</button>
+                <button id="prev" onclick="previousQuestion()">← <u>Z</u>urück</button>
+                <button id="postpone" onclick="postponeQuestion()">Z<u>u</u>rückstellen →</button>
+                <button id="next" onclick="nextQuestion()"><u>W</u>eiter →</button>
+                <button id="submit" onclick="submitQuiz()" style="display:none;"><u>A</u>bgeben</button>
             </div>
             <div id="early-finish">
-                <button id="finish-early" onclick="finishEarly()"><u>F</u>inish Early</button>
+                <button id="finish-early" onclick="finishEarly()"><u>V</u>orzeitig beenden</button>
             </div>
             <div id="results"></div>
         </div>
     </div>
-    <script src="quiz-main.js?v=4.0.1"></script>
+    <script src="quiz-main.js?v=4.0.2"></script>
 </body>
 </html>
