@@ -367,7 +367,7 @@ function setupRefreshProtection() {
   window.addEventListener('beforeunload', function(e) {
     if (isQuizActive) {
       e.preventDefault();
-      e.returnValue = 'You have unsaved progress. Are you sure you want to leave?';
+      e.returnValue = 'Sie haben ungespeicherten Fortschritt. Möchten Sie die Seite wirklich verlassen?';
     }
   });
 }
@@ -380,7 +380,7 @@ function removeRefreshProtection() {
 async function loadQuestions(mode = 'all', count = null) {
     console.log('[LOAD] loadQuestions() called with mode:', mode, 'count:', count);
     const res = await fetch('./questions.json');
-    if (!res.ok) throw new Error('Failed to load questions.json');
+    if (!res.ok) throw new Error('Fragenkatalog konnte nicht geladen werden');
     allQuestions = await res.json();
 
     // Filter questions based on mode
@@ -471,7 +471,7 @@ function startTimer() {
 function updateTimerDisplay() {
     const minutes = Math.floor(timeRemaining / 60);
     const seconds = timeRemaining % 60;
-    const display = `Time: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+    const display = `Zeit: ${minutes}:${seconds.toString().padStart(2, '0')}`;
     document.getElementById('timer').textContent = display;
 
     const timerElement = document.getElementById('timer');
@@ -1169,8 +1169,8 @@ function renderQuestion() {
                 ${isValidated ? `<div class="feedback-banner ${isCorrect ? 'correct' : 'incorrect'}">
                     ${isCorrect ? '✓ Correct!' : '✗ Incorrect!'}
                     <div class="score-display">${answers[q.id].length > 0 ?
-                        `You got ${isCorrect ? 'all' : 'some of the'} correct answers` :
-                        'No answers selected'}</div>
+                        `Sie haben ${isCorrect ? 'alle' : 'einige der'} richtigen Antworten` :
+                        'Keine Antworts selected'}</div>
                 </div>` : ''}
                 ${q.options.map((opt, i) => {
                     const isSelected = answers[q.id].includes(i);
@@ -1210,7 +1210,7 @@ function renderQuestion() {
         const explanationHTML = `
             <div class="explanation-container">
                 <button onclick="toggleExplanation(${q.id})" class="explanation-toggle" id="explanation-btn-${q.id}">
-                    Show Explanation
+                    Erklärung anzeigen
                 </button>
                 <div class="explanation" id="explanation-${q.id}" style="display:none;">
                     <div class="explanation-header">📖 Detailed Explanation</div>
@@ -1400,7 +1400,7 @@ async function nextQuestion() {
                 nextBtn.disabled = false;
                 nextBtn.textContent = originalText;
             } else {
-                console.log('[NEXT] No answer provided for Q' + q.id + ', marking as validated (empty)');
+                console.log('[NEXT] Keine Antwort provided for Q' + q.id + ', marking as validated (empty)');
                 aiValidationResults[q.id] = { valid: false, usedAI: false };
             }
         } else {
@@ -1515,7 +1515,7 @@ function showResults(result, isEarlyFinish = false) {
     // Safety check
     if (!result || typeof result.score === 'undefined' || typeof result.total === 'undefined') {
         console.error('Invalid result object:', result);
-        alert('Error: Invalid result data received from server');
+        alert('Fehler: Ungültige Ergebnisdaten');
         location.reload();
         return;
     }
@@ -1528,9 +1528,9 @@ function showResults(result, isEarlyFinish = false) {
     const percentage = Math.round(result.score / result.total * 100);
     let timeStatus = '';
     if (timeRemaining === 0) {
-        timeStatus = '<p style="color: red; font-weight: bold;">Time expired!</p>';
+        timeStatus = '<p style="color: red; font-weight: bold;">Zeit abgelaufen!</p>';
     } else if (isEarlyFinish) {
-        timeStatus = '<p style="color: orange; font-weight: bold;">Test finished early</p>';
+        timeStatus = '<p style="color: orange; font-weight: bold;">Test vorzeitig beendet</p>';
     }
 
     const detailedResults = result.results.map(r => {
@@ -1543,20 +1543,20 @@ function showResults(result, isEarlyFinish = false) {
                 '<p style="color: #17a2b8; font-style: italic;">🤖 KI-Validierung: Ihre Antwort wurde als inhaltlich korrekt erkannt, auch wenn die Formulierung abweicht.</p>' : '';
             const correctAnswersList = (r.correctAnswers && Array.isArray(r.correctAnswers)) ?
                 r.correctAnswers.map(ans => `<li>${parseUnderlines(ans)}</li>`).join('') :
-                '<li><em>No correct answers available</em></li>';
+                '<li><em>Keine richtigen Antworten verfügbar</em></li>';
             answerHTML = `
-                <p><strong>Your answers:</strong></p>
+                <p><strong>Ihre Antworten:</strong></p>
                 <ul>${r.userAnswers.map((ans, i) =>
-                    `<li>${ans || '<em>No answer</em>'}</li>`
+                    `<li>${ans || '<em>Keine Antwort</em>'}</li>`
                 ).join('')}</ul>
                 ${aiNote}
-                <p><strong>Correct answers:</strong></p>
+                <p><strong>Richtige Antworten:</strong></p>
                 <ul>${correctAnswersList}</ul>
             `;
         } else {
             const userAnswerText = (r.userAnswers.length > 0 && question && question.options) ?
                 r.userAnswers.map(idx => parseUnderlines(question.options[idx])).join(', ') :
-                '<em>No answer selected</em>';
+                '<em>Keine Antwort selected</em>';
             const correctAnswerText = (r.correctAnswers && question && question.options) ?
                 r.correctAnswers.map(idx => parseUnderlines(question.options[idx])).join(', ') :
                 '<em>N/A</em>';
@@ -1586,7 +1586,7 @@ function showResults(result, isEarlyFinish = false) {
 
         <div style="margin-top: 2rem; text-align: center;">
             <button id="show-details-btn" onclick="toggleDetails()" style="padding: 0.75rem 2rem; font-size: 1rem; background: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer;">
-                <u>V</u>iew Detailed Results
+                <u>D</u>etails anzeigen
             </button>
         </div>
 
@@ -1596,7 +1596,7 @@ function showResults(result, isEarlyFinish = false) {
 
         <div style="text-align: center; margin-top: 2rem;">
             <button id="restart-btn" onclick="location.reload()" style="padding: 1rem 2rem; font-size: 1.1rem; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
-                <u>R</u>estart Test
+                <u>N</u>eu starten
             </button>
         </div>
     `;
@@ -1608,11 +1608,11 @@ function toggleDetails() {
 
     if (detailsDiv.style.display === 'none') {
         detailsDiv.style.display = 'block';
-        button.innerHTML = 'Hide Detailed Results (<u>V</u>)';
+        button.innerHTML = 'Details ausblenden (<u>D</u>)';
         button.style.background = '#dc3545';
     } else {
         detailsDiv.style.display = 'none';
-        button.innerHTML = '<u>V</u>iew Detailed Results';
+        button.innerHTML = '<u>D</u>etails anzeigen';
         button.style.background = '#6c757d';
     }
 }
@@ -1623,10 +1623,10 @@ function toggleExplanation(questionId) {
 
     if (explanationDiv.style.display === 'none') {
         explanationDiv.style.display = 'block';
-        button.textContent = 'Hide Explanation';
+        button.textContent = 'Erklärung ausblenden';
     } else {
         explanationDiv.style.display = 'none';
-        button.textContent = 'Show Explanation';
+        button.textContent = 'Erklärung anzeigen';
     }
 }
 
@@ -1694,35 +1694,35 @@ document.addEventListener('keydown', function(e) {
     // Quiz navigation shortcuts (only when quiz is active)
     if (isQuizActive && modifierKey) {
         switch(key) {
-            case 'p': // Previous
+            case 'z': // Zurück
                 e.preventDefault();
                 const prevBtn = document.getElementById('prev');
                 if (prevBtn && prevBtn.style.display !== 'none') {
                     previousQuestion();
                 }
                 break;
-            case 'o': // Postpone
+            case 'u': // Zurückstellen
                 e.preventDefault();
                 const postponeBtn = document.getElementById('postpone');
                 if (postponeBtn && postponeBtn.style.display !== 'none') {
                     postponeQuestion();
                 }
                 break;
-            case 'e': // Next
+            case 'w': // Weiter
                 e.preventDefault();
                 const nextBtn = document.getElementById('next');
                 if (nextBtn && nextBtn.style.display !== 'none') {
                     nextQuestion();
                 }
                 break;
-            case 's': // Submit
+            case 'a': // Abgeben
                 e.preventDefault();
                 const submitBtn = document.getElementById('submit');
                 if (submitBtn && submitBtn.style.display !== 'none') {
                     submitQuiz();
                 }
                 break;
-            case 'f': // Finish Early
+            case 'v': // Vorzeitig beenden
                 e.preventDefault();
                 const finishBtn = document.getElementById('finish-early');
                 if (finishBtn && finishBtn.style.display !== 'none') {
