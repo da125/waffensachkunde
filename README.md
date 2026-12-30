@@ -2,7 +2,7 @@
 
 Fully client-side quiz application for the German firearms competency exam (Sachkundeprüfung nach § 7 WaffG).
 
-No backend is required. Everything runs in the browser.
+No backend is required. Everything runs in the browser. No data (including any Gemini API key) is ever sent to or stored on the server.
 
 ## Features
 - Three modes: Alle Fragen (mixed), Nur Freitext, Signalwaffen & Seefahrt
@@ -11,6 +11,10 @@ No backend is required. Everything runs in the browser.
 - Optional Gemini API key for semantic validation of free-text answers
 - Keyboard shortcuts, postpone, timer, detailed results
 - Official-style explanations (when available)
+
+## Privacy
+All processing (validation, scoring, optional Gemini calls) happens exclusively in your browser.  
+Nothing is saved on the hosting infrastructure. An optionally entered Gemini API key stays only in memory for the current session and is never transmitted to this project’s server.
 
 ## Running locally
 Just open `index.html` in a browser (or serve the folder with any static server).
@@ -42,6 +46,7 @@ The key is only used in your browser and is never stored or sent to any server o
 - `quiz-main.js` – all logic (validation, scoring, navigation)
 - `style.css` – styles
 - `questions.json` – question catalog
+- `favicon.png` – app icon (optional)
 
 ## Version
-4.0.0 – pure client-side release
+4.0.1 – privacy notice + favicon

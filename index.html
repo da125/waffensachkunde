@@ -2,7 +2,8 @@
 <html>
 <head>
     <title>Quiz App - Sachkundeprüfung Waffenrecht</title>
-    <link rel="stylesheet" href="style.css?v=4.0.0">
+    <link rel="stylesheet" href="style.css?v=4.0.1">
+    <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
     <div id="app">
@@ -54,6 +55,9 @@
                 <input type="password" id="gemini-key" placeholder="AIza... (leer lassen für nur Fuzzy-Matching)" style="width: 100%; padding: 0.6rem; border: 2px solid #ddd; border-radius: 6px; font-size: 1rem;" />
                 <p style="font-size: 0.85rem; color: #666; margin-top: 0.5rem;">Ohne Key: Fuzzy-Matching (Groß-/Kleinschreibung, Leerzeichen etc. werden ignoriert). Mit Key: zusätzlich semantische Prüfung durch Gemini.</p>
             </div>
+            <p style="margin-top: 2.5rem; font-size: 0.8rem; color: #888; text-align: center; max-width: 560px; margin-left: auto; margin-right: auto;">
+                Alle Prüfungen und die Auswertung finden ausschließlich in Ihrem Browser statt. Es werden keine Daten (einschließlich eines optional eingegebenen Gemini-API-Keys) gespeichert oder an den Server gesendet. Der Key bleibt nur lokal im Browser dieser Sitzung.
+            </p>
         </div>
 
         <!-- Quiz Screen (hidden initially) -->
@@ -76,6 +80,6 @@
             <div id="results"></div>
         </div>
     </div>
-    <script src="quiz-main.js?v=4.0.0"></script>
+    <script src="quiz-main.js?v=4.0.1"></script>
 </body>
 </html>
