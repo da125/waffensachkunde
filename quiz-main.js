@@ -1240,12 +1240,12 @@ function renderQuestion() {
             submitBtn.style.display = 'inline-block';
         } else {
             nextBtn.style.display = 'inline-block';
-            nextBtn.innerHTML = 'N<u>e</u>xt →';
+            nextBtn.innerHTML = '<u>W</u>eiter →';
             submitBtn.style.display = 'none';
         }
     } else {
         nextBtn.style.display = 'inline-block';
-        nextBtn.innerHTML = isValidated ? 'N<u>e</u>xt →' : 'N<u>e</u>xt →';
+        nextBtn.innerHTML = isValidated ? '<u>W</u>eiter →' : '<u>W</u>eiter →';
         submitBtn.style.display = 'none';
     }
 
