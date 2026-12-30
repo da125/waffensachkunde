@@ -1503,7 +1503,7 @@ async function submitQuiz(isEarlyFinish = false) {
 }
 
 function finishEarly() {
-    if (confirm('Are you sure you want to finish early? Unanswered questions will be marked as incorrect.')) {
+    if (confirm('Möchten Sie den Test wirklich vorzeitig beenden? Unbeantwortete Fragen werden als falsch gewertet.')) {
         removeRefreshProtection();
         submitQuiz(true);
     }
