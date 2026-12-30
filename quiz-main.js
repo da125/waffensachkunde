@@ -1575,13 +1575,13 @@ function showResults(result, isEarlyFinish = false) {
     }).join('');
 
     document.getElementById('results').innerHTML = `
-        <h2>Final Score: ${result.score}/${result.total}</h2>
+        <h2>Endergebnis: ${result.score}/${result.total}</h2>
         ${timeStatus}
         <p style="font-size: 2rem; color: ${result.score > result.total * 0.7 ? 'green' : 'red'}; text-align: center;">
             ${percentage}%
         </p>
         <p style="text-align: center; margin-top: 1rem;">
-            Time used: ${((timeLimit - timeRemaining) / 60).toFixed(1)} minutes
+            Zeit benötigt: ${((timeLimit - timeRemaining) / 60).toFixed(1)} Minuten
         </p>
 
         <div style="margin-top: 2rem; text-align: center;">
