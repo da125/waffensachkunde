@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz App - Sachkundeprüfung Waffenrecht</title>
+    <link rel="stylesheet" href="style.css?v=4.0.0">
+</head>
+<body>
+    <div id="app">
+        <!-- Question Type Selection Screen -->
+        <div id="question-type-selection">
+            <h1>Sachkundeprüfung Waffenrecht</h1>
+            <h2>Wählen Sie die Fragenart:</h2>
+            <div class="selection-buttons">
+                <div class="selection-card">
+                    <div class="card-header">
+                        <span class="btn-icon">📝</span>
+                        <span class="btn-title">Alle Fragen</span>
+                        <span class="info-icon" onclick="toggleInfoTooltip(event)">ℹ️
+                            <span class="info-tooltip" id="info-tooltip">100 Fragen: 98 Multiple Choice + 2 Text-Eingabe</span>
+                        </span>
+                    </div>
+                    <span class="btn-subtitle">Multiple Choice + Freitext (100 Fragen)</span>
+                    <button class="start-btn" onclick="startAllQuiz()">Starten →</button>
+                </div>
+                <div class="selection-card">
+                    <div class="card-header">
+                        <span class="btn-icon">✍️</span>
+                        <span class="btn-title">Nur Freitext</span>
+                    </div>
+                    <span class="btn-subtitle">Text-Eingabe Fragen</span>
+                    <div class="card-input">
+                        <label for="text-question-count">Anzahl:</label>
+                        <input type="number" id="text-question-count" value="20" min="1" max="71" onclick="event.stopPropagation()" />
+                        <span class="input-hint-inline">(max. 71)</span>
+                    </div>
+                    <button class="start-btn" onclick="startTextOnlyQuiz()">Starten →</button>
+                </div>
+                <div class="selection-card">
+                    <div class="card-header">
+                        <span class="btn-icon">⚓</span>
+                        <span class="btn-title">Signalwaffen & Seefahrt</span>
+                    </div>
+                    <span class="btn-subtitle">Signalpistolen & Pyrotechnik</span>
+                    <div class="card-input">
+                        <label for="maritime-question-count">Anzahl:</label>
+                        <input type="number" id="maritime-question-count" value="20" min="1" max="81" onclick="event.stopPropagation()" />
+                        <span class="input-hint-inline">(max. 81)</span>
+                    </div>
+                    <button class="start-btn" onclick="startMaritimeQuiz()">Starten →</button>
+                </div>
+            </div>
+            <div style="margin-top: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">
+                <label for="gemini-key" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Optional: Gemini API Key (für bessere Freitext-Prüfung)</label>
+                <input type="password" id="gemini-key" placeholder="AIza... (leer lassen für nur Fuzzy-Matching)" style="width: 100%; padding: 0.6rem; border: 2px solid #ddd; border-radius: 6px; font-size: 1rem;" />
+                <p style="font-size: 0.85rem; color: #666; margin-top: 0.5rem;">Ohne Key: Fuzzy-Matching (Groß-/Kleinschreibung, Leerzeichen etc. werden ignoriert). Mit Key: zusätzlich semantische Prüfung durch Gemini.</p>
+            </div>
+        </div>
+
+        <!-- Quiz Screen (hidden initially) -->
+        <div id="quiz-screen" style="display: none;">
+            <h1>Fragenkatalog für die Sachkundeprüfung (gemäß § 7 WaffG) -- Stand: 16.12.2024</h1>
+            <div id="progress">
+                <div id="timer" class="timer">Time: 120:00</div>
+                Question <span id="current">1</span> of <span id="total">72</span>
+            </div>
+            <div id="quiz"></div>
+            <div id="navigation">
+                <button id="prev" onclick="previousQuestion()">← <u>P</u>revious</button>
+                <button id="postpone" onclick="postponeQuestion()">P<u>o</u>stpone →</button>
+                <button id="next" onclick="nextQuestion()">N<u>e</u>xt →</button>
+                <button id="submit" onclick="submitQuiz()" style="display:none;"><u>S</u>ubmit</button>
+            </div>
+            <div id="early-finish">
+                <button id="finish-early" onclick="finishEarly()"><u>F</u>inish Early</button>
+            </div>
+            <div id="results"></div>
+        </div>
+    </div>
+    <script src="quiz-main.js?v=4.0.0"></script>
+</body>
+</html>
